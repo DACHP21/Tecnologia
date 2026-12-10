@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<title>Centro de información docente · Unidad Educativa Carlos Martínez Acosta</title>
+<meta name="description" content="Material de clase por grupo. Cada grupo entra con su propia contraseña.">
+<style>
+/* Paleta mate, una sola acentuación, modo claro forzado (legible aunque el sistema esté en modo oscuro). */
+:root{color-scheme:light;--ink:#2e2b28;--mut:#6e675f;--card:#f5f2ea;--sage:#4f6a58;--sage-d:#3f5a47;--clay:#7d4a36;--line:#d8d0bf}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#e9e4da,#e1dbcd);color:var(--ink);line-height:1.6;min-height:100vh}
+
+/* ---------- encabezado institucional ---------- */
+.lh{max-width:1180px;margin:0 auto;padding:0 20px}
+.lh-band{height:14px;background:var(--sage);margin:0 -20px;border-radius:0 0 10px 10px}
+.lh-center{text-align:center;padding:14px 0 10px}
+.lh-inst{font-weight:700;letter-spacing:.02em}
+.lh-place,.lh-contact{color:var(--mut);font-size:.9rem}
+.lh-teacher{font-weight:600;margin-top:6px}
+.lh-rule{height:3px;background:var(--sage);border-radius:3px}
+header{max-width:1180px;margin:0 auto;padding:22px 20px 4px;text-align:center}
+h1{margin:0;font-size:2.2rem;color:var(--sage-d)}
+header p{margin:4px 0 0;color:var(--mut)}
+
+/* ---------- navegación ---------- */
+nav.tabs{max-width:1180px;margin:14px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav.tabs button{border:none;background:#e4ddd0;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:600;font-size:.95rem;box-shadow:0 2px 8px rgba(46,43,40,.08)}
+nav.tabs button.on{background:var(--sage);color:#f6f3ec}
+.selector{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:0 auto;max-width:1180px;padding:0 20px}
+.selector label{display:flex;flex-direction:column;gap:4px;font-weight:700;color:var(--sage-d);font-size:.9rem;min-width:240px}
+.selector label[hidden]{display:none}
+.selector select{font-family:inherit;font-size:1rem;font-weight:600;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:#fbf9f4;color:var(--ink);box-shadow:0 2px 8px rgba(46,43,40,.08)}
+.selector select:disabled{opacity:.6}
+nav.sub[hidden]{display:none}
+nav.sub{margin-top:10px}
+nav.sub .grp{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700;align-self:center;padding:0 4px}
+nav.sub .sep{width:1px;align-self:stretch;background:var(--line);margin:0 6px}
+
+/* ---------- contenido ---------- */
+main{max-width:1180px;margin:0 auto;padding:12px 20px 48px}
+section.view{display:none}
+section.view.on{display:block}
+.card{background:var(--card);border-radius:18px;padding:22px 26px;box-shadow:0 8px 24px rgba(46,43,40,.08);border-left:6px solid var(--sage);margin:14px 0}
+.card.obj{border-left-color:var(--clay)}
+.card.aviso{border-left-color:var(--clay);text-align:center}
+.card.aviso .etiqueta{display:inline-block;background:#f3ece0;border:1px solid #d6c7a8;color:#6b5330;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:600;margin-bottom:6px}
+h2{color:var(--sage-d);font-size:1.3rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:18px 0 6px;border-left:4px solid var(--clay);padding-left:10px}
+p,li{max-width:76ch}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#e6e0d2}
+.formula{display:block;background:#e3e9e6;border-left:4px solid var(--sage);padding:8px 12px;border-radius:10px;margin:6px 0;font-family:ui-monospace,Consolas,monospace;font-weight:600;overflow-x:auto}
+.note{background:#f3ece0;border:1px solid #d6c7a8;border-radius:12px;padding:10px 14px;color:#6b5330;margin:10px 0}
+.ex{background:#eceee9;border-radius:12px;padding:12px 16px;margin:10px 0}
+.refs{font-size:.86rem;color:var(--mut)}
+.refs a{color:var(--sage-d)}
+.tabla-ancha{overflow-x:auto}
+
+/* ---------- simulación ---------- */
+.sim{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.sim{grid-template-columns:2.1fr 1fr;align-items:start;gap:22px}}
+.models{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.models[hidden]{display:none}
+.models button,.controls button{border:none;border-radius:999px;background:#efe9dc;color:#4d5f54;padding:7px 14px;font-family:inherit;font-weight:600;font-size:.92rem;cursor:pointer;box-shadow:0 3px 10px rgba(79,106,88,.15)}
+.models button.on,.controls button.primary{background:var(--sage);color:#f6f3ec}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.canvasWrap{background:#f6f3ec;border-radius:16px;padding:14px;box-shadow:0 10px 28px rgba(46,43,40,.10)}
+svg.lamina{width:100%;height:auto;display:block}
+.vis{fill:none;stroke:#1f2937;stroke-width:2}
+.lt{fill:none;stroke:#0f172a;stroke-width:2.6}
+.oc{fill:none;stroke:#374151;stroke-width:1.4;stroke-dasharray:6 4}
+.eje{fill:none;stroke:#7c3aed;stroke-width:1.1;stroke-dasharray:16 4 3 4}
+.ayu{fill:none;stroke:#94a3b8;stroke-width:1.2;stroke-dasharray:4 4}
+.marco{fill:none;stroke:#cbd5e1;stroke-width:1.2}
+.txt{font:600 14px system-ui,sans-serif;fill:#111827}
+.rot{font:600 15px system-ui,sans-serif;fill:#6b7280}
+.punto{fill:#dc2626}
+.nuevo{stroke:#2563eb;stroke-width:3.2}
+text.nuevo{fill:#2563eb;stroke:none}
+circle.punto.nuevo{fill:#2563eb;stroke:none}
+.step{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px rgba(46,43,40,.08)}
+.step .n{font-size:.85rem;color:var(--mut)}
+.step h3{margin:4px 0 6px;color:var(--sage-d);border:none;padding:0}
+.tool{display:inline-block;background:#e2e7df;color:#2e2b28;border-radius:999px;padding:3px 10px;font-size:.85rem;margin:4px 0 8px;font-weight:600}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--sage);width:0;transition:width .3s}
+.mats div{padding:6px 0;border-bottom:1px solid var(--line)}
+.mats div:last-child{border-bottom:none}
+.mats b{color:var(--sage-d)}
+.legend{font-size:.85rem;color:var(--mut)}
+.legend span{display:inline-block;margin-right:12px}
+.sw{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:4px;border-top:2px solid}
+.lam-top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.btn-amp{border:none;border-radius:999px;background:var(--sage);color:#f6f3ec;padding:8px 16px;font-weight:600;cursor:pointer;font-family:inherit}
+.simCard.ampliado{position:fixed;inset:0;z-index:100;max-width:none;margin:0;border-radius:0;overflow:auto;padding:18px 24px;background:#f4f1ea}
+.simCard.ampliado svg.lamina{max-height:70vh;width:auto;max-width:100%;margin:0 auto;display:block}
+.simCard.ampliado .canvasWrap{text-align:center}
+.simCard.ampliado .controls{justify-content:center}
+@media(min-width:900px){.simCard.ampliado .sim{grid-template-columns:2.3fr 1fr}}
+@media(min-width:900px){.sim .step{position:sticky;top:12px}}
+
+/* ---------- pantallas pequeñas ---------- */
+@media(max-width:640px){h1{font-size:1.7rem}.card{padding:18px 16px}.selector label{min-width:0;flex:1 1 100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+
+.grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+a.grupo{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:18px;padding:18px 20px;border-left:6px solid var(--sage);box-shadow:0 8px 24px rgba(46,43,40,.08)}
+a.grupo:hover,a.grupo:focus{border-left-color:var(--clay);outline:none;box-shadow:0 10px 28px rgba(46,43,40,.16)}
+a.grupo .materia{font-weight:700;font-size:1.15rem;color:var(--sage-d)}
+a.grupo .anio{color:var(--mut)}
+a.grupo .entrar{margin-top:8px;font-weight:600;font-size:.9rem;color:var(--clay)}
+.pie{color:var(--mut);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="lh">
+  <div class="lh-band"></div>
+  <div class="lh-center">
+    <div class="lh-inst">UNIDAD EDUCATIVA CARLOS MARTÍNEZ ACOSTA</div>
+    <div class="lh-place">Mira – Carchi</div>
+    <div class="lh-teacher">Ing. David Chamorro Paspuel · Docente</div>
+  </div>
+  <div class="lh-rule"></div>
+</div>
+<header>
+  <h1>Centro de información docente</h1>
+  <p>Elige tu grupo. Cada grupo entra con la contraseña que te dio tu docente.</p>
+</header>
+<main>
+<div class="grupos">
+<a class="grupo" href="grupos/fisica-1-bgu.html"><span class="materia">Física</span><span class="anio">1.º de bachillerato</span><span class="entrar">Entrar con contraseña →</span></a>
+<a class="grupo" href="grupos/dibujo-1-bgu.html"><span class="materia">Dibujo técnico</span><span class="anio">1.º de bachillerato</span><span class="entrar">Entrar con contraseña →</span></a>
+<a class="grupo" href="grupos/dibujo-2-bgu.html"><span class="materia">Dibujo técnico</span><span class="anio">2.º de bachillerato</span><span class="entrar">Entrar con contraseña →</span></a>
+<a class="grupo" href="grupos/matematica-10.html"><span class="materia">Matemática</span><span class="anio">Décimo curso</span><span class="entrar">Entrar con contraseña →</span></a>
+</div>
+<p class="pie">Si olvidaste la contraseña, pídela a tu docente en clase.</p>
+</main>
+</body>
+</html>
