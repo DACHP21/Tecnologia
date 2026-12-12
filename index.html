@@ -99,12 +99,18 @@ circle.punto.nuevo{fill:#2563eb;stroke:none}
 .legend span{display:inline-block;margin-right:12px}
 .sw{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:4px;border-top:2px solid}
 .lam-top{display:flex;justify-content:flex-end;margin-bottom:8px}
+/* Accesibilidad: texto solo para lectores de pantalla, atajos de teclado y foco visible */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.atajos{font-size:.82rem;color:var(--mut);margin:6px 0 0}
+.atajos kbd{font:600 .78rem ui-monospace,Consolas,monospace;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+button:focus-visible,select:focus-visible,a:focus-visible,svg.lamina:focus-visible,[tabindex]:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bar i,#instr{transition:none!important}}
 .btn-amp{border:none;border-radius:999px;background:var(--sage);color:#f6f3ec;padding:8px 16px;font-weight:600;cursor:pointer;font-family:inherit}
 /* Pantalla completa: solo la lámina y los controles */
 .simCard.pantalla{position:fixed;inset:0;z-index:100;max-width:none;width:100%;height:100%;margin:0;border-radius:0;padding:10px 14px;background:#f4f1ea;box-sizing:border-box;overflow:hidden}
 .simCard.pantalla:fullscreen{width:100%;height:100%}
 .simCard.pantalla::backdrop{background:#f4f1ea}
-.simCard.pantalla>h2,.simCard.pantalla .simTit,.simCard.pantalla .models,.simCard.pantalla .legend,.simCard.pantalla .sim>div:nth-child(2){display:none!important}
+.simCard.pantalla>h2,.simCard.pantalla .simTit,.simCard.pantalla .models,.simCard.pantalla .legend,.simCard.pantalla .atajos,.simCard.pantalla .sim>div:nth-child(2){display:none!important}
 .simCard.pantalla .sim{display:block;height:100%}
 .simCard.pantalla .sim>div:first-child{display:flex;flex-direction:column;height:100%}
 .simCard.pantalla .lam-top{margin-bottom:6px}
