@@ -118,9 +118,68 @@ button:focus-visible,select:focus-visible,a:focus-visible,svg.lamina:focus-visib
 .simCard.pantalla svg.lamina{width:auto;height:100%;max-width:100%;margin:0 auto}
 .simCard.pantalla .controls{justify-content:center;margin:8px 0 2px}
 @media(min-width:900px){.sim .step{position:sticky;top:12px}}
+/* ---------- plano cartesiano (Física) ---------- */
+.pl-sim{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.pl-sim{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);align-items:start}}
+.pl-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:8px}
+.pl-barra button{border:none;border-radius:999px;background:#efe9dc;color:#4d5f54;padding:6px 12px;font-family:inherit;font-weight:600;cursor:pointer}
+.pl-barra .btn-amp{background:var(--sage);color:#f6f3ec;margin-left:auto}
+.pl-cursor{font:700 1.05rem ui-monospace,Consolas,monospace;color:#5b21b6;min-width:9.5em}
+.pl-rango{font-weight:700;min-width:2.6em;text-align:center;display:inline-block}
+.pl-zoom{display:inline-flex;align-items:center;gap:6px}
+.pl-sombra{font-weight:600;color:var(--sage-d);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.pl-sombra input{width:18px;height:18px}
+svg.plano{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 28px rgba(46,43,40,.10);touch-action:none;cursor:crosshair;background:#fffdf8}
+.pl-num{font:600 17px system-ui,sans-serif;fill:#1f2937}
+.pl-o{font-weight:700}
+.pl-rot{font:700 19px system-ui,sans-serif;fill:#1f2937}
+.pl-cuad{font:800 34px system-ui,sans-serif;fill:#3f5a47;opacity:.82}
+.pl-sig{font-size:26px;font-weight:700}
+.pl-lab{font:700 20px system-ui,sans-serif;paint-order:stroke;stroke:#fffdf8;stroke-width:5px}
+.pl-curtxt{font:700 17px ui-monospace,Consolas,monospace;fill:#5b21b6;paint-order:stroke;stroke:#fffdf8;stroke-width:5px}
+.pl-msg{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px rgba(46,43,40,.08);font-size:1.12rem;line-height:1.45;min-height:5.5em}
+.pl-paso{display:block;font-size:.85rem;color:var(--mut);font-weight:600;margin-bottom:4px}
+.pl-pregunta{font-weight:700;color:var(--clay);font-size:1.18rem}
+.pl-ok{color:#047857}.pl-mal{color:#b91c1c}
+.pl-panel{margin-top:10px}
+.pl-panel .models button{font-size:.95rem}
+.pl-form{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:6px 0 10px}
+.pl-form label{display:flex;flex-direction:column;font-weight:600;color:var(--sage-d);font-size:.9rem;gap:3px}
+.pl-form input,.pl-form select{font:600 1.05rem inherit;font-family:inherit;width:5.2em;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pl-form .pl-ancho select{width:13em}
+.pl-form button{border:none;border-radius:999px;background:var(--sage);color:#f6f3ec;padding:8px 16px;font-family:inherit;font-weight:600;cursor:pointer}
+.pl-form button:disabled{opacity:.5;cursor:default}
+.pl-dist .pl-et{font-weight:800;font-size:1.2rem;align-self:center}
+.pl-lista{display:flex;flex-direction:column;gap:4px;margin:4px 0}
+.pl-item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:4px 8px;border:1px solid var(--line)}
+.pl-item.on{border-color:var(--sage);box-shadow:0 0 0 2px rgba(79,106,88,.25)}
+.pl-item button{border:none;background:none;font:inherit;cursor:pointer;padding:4px}
+.pl-item span{flex:1;color:var(--ink)}
+.pl-vacio,.pl-nota{color:var(--mut);font-size:.92rem}
+.pl-datos{font-size:1.1rem;line-height:1.6}
+.pl-cont{font-size:1.05rem}
+.pl-tabla{font-size:1rem}
+.pl-ticket{font-size:1.15rem;line-height:1.5;padding-left:1.3em}
+.pl-ticket li{margin:0 0 12px}
+.pl-resp{display:block;border-left:4px solid;padding:4px 10px;margin-top:4px;background:#fff;border-radius:6px;font-weight:600}
+.controls button:disabled{opacity:.5;cursor:default}
+/* Plano en pantalla completa (proyector): plano a la izquierda, mensaje y botones a la derecha */
+.planoCard.pantalla{display:flex;flex-direction:column}
+.planoCard.pantalla>h2,.planoCard.pantalla .simTit,.planoCard.pantalla .atajos{display:none!important}
+/* La barra (cursor, rango, sombreado, salir) ocupa todo el ancho arriba; el plano usa toda la altura restante. */
+.planoCard.pantalla .pl-sim{flex:1;min-height:0;gap:10px 18px;grid-template-columns:auto minmax(320px,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"barra barra" "plano der";align-items:stretch}
+.planoCard.pantalla .pl-izq{display:contents}
+.planoCard.pantalla .pl-barra{grid-area:barra;margin:0}
+.planoCard.pantalla svg.plano{grid-area:plano;min-height:0;width:auto;height:100%;max-width:100%;aspect-ratio:1/1;margin:0 auto}
+.planoCard.pantalla .pl-der{grid-area:der;min-height:0}
+.planoCard.pantalla .pl-modos{margin:0 0 8px}
+.planoCard.pantalla .pl-der{overflow:auto}
+.planoCard.pantalla .pl-msg{font-size:1.3rem}
+@media(max-width:899px){.planoCard.pantalla .pl-sim{grid-template-columns:1fr;grid-template-areas:"barra" "plano" "der";grid-template-rows:auto;overflow:auto}.planoCard.pantalla svg.plano{height:auto;width:100%}}
 
 /* ---------- pantallas pequeñas ---------- */
 @media(max-width:640px){h1{font-size:1.7rem}.card{padding:18px 16px}.selector label{min-width:0;flex:1 1 100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+.planoCard.pantalla .models{display:flex!important}
 
 .grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
 a.grupo{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:18px;padding:18px 20px;border-left:6px solid var(--sage);box-shadow:0 8px 24px rgba(46,43,40,.08)}
