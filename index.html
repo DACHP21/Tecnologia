@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<!-- La fuente Poppins se carga sin bloquear: si Google tarda o no responde, la página se muestra con la fuente del sistema. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"></noscript>
 <title>Centro de información docente · Unidad Educativa Carlos Martínez Acosta</title>
 <meta name="description" content="Material de clase por grupo. Cada grupo entra con su propia contraseña.">
 <style>
