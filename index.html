@@ -183,6 +183,35 @@ svg.plano{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 1
 /* ---------- pantallas pequeñas ---------- */
 @media(max-width:640px){h1{font-size:1.7rem}.card{padding:18px 16px}.selector label{min-width:0;flex:1 1 100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 .planoCard.pantalla .models{display:flex!important}
+/* ---------- plano polar (Física) ---------- */
+.po-polar{fill:#b45309}
+.po-tr{font:600 13px system-ui,sans-serif;fill:#1e3a8a}
+.po-tr30{font-size:16px;font-weight:800}
+.po-reg{font:700 14px system-ui,sans-serif;fill:#713f12}
+.po-ang{font:800 19px system-ui,sans-serif;paint-order:stroke;stroke:#fffdf8;stroke-width:5px}
+.po-esc{font:700 19px system-ui,sans-serif;fill:#1f2937}
+.po-guiatxt{font:700 15px system-ui,sans-serif;fill:#4338ca;paint-order:stroke;stroke:#fffdf8;stroke-width:4px}
+.po-escalas{margin-bottom:4px}
+.po-escalas label{flex-direction:row;align-items:center;gap:6px;font-size:1rem}
+.po-escalas select{width:auto}
+.po-lista .pl-item>b{min-width:8.5em}
+.po-lista .pl-item button{border-radius:999px;background:#efe9dc;color:#3f5a47;font-weight:700;padding:5px 12px}
+.po-rapido{flex-wrap:wrap}
+.po-rapido button{font-size:1rem}
+@media(max-width:600px){.po-lista .pl-item{flex-wrap:wrap}.po-lista .pl-item>b{flex:1;min-width:0}.po-lista .pl-item span{flex-basis:100%;order:3}}
+/* Plano cartesiano: modos agrupados por momentos de la clase, y modos sin plano (aula y recta numérica) */
+.pl-modos .pl-grp{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);align-self:center;margin:0 2px 0 10px}
+.pl-modos .pl-grp:first-child{margin-left:0}
+.pl-sinplano .pl-zoom,.pl-sinplano .pl-sombra,.pl-sinplano .pl-cursor,.pl-sinplano .atajos{visibility:hidden}
+.pl-caja{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:1.02rem;line-height:1.45}
+.pl-ej .pl-item>b{min-width:6.5em}
+.pl-ej .pl-item button{border-radius:999px;background:#efe9dc;color:#3f5a47;font-weight:700;padding:5px 12px}
+.pl-signos{margin-top:8px}
+.pl-ej .pl-item{flex-wrap:wrap}.pl-ej .pl-item>b{flex:1}.pl-ej .pl-item span{flex-basis:100%;order:3;font-size:.95rem}
+/* En pantalla completa los botones de modos pasan a la columna derecha, encima del mensaje: el plano conserva toda la altura */
+.planoCard.pantalla .pl-der .pl-modos{margin:0 0 8px;gap:5px}
+.planoCard.pantalla .pl-der .pl-modos button{padding:5px 10px;font-size:.84rem;box-shadow:none}
+.planoCard.pantalla .pl-der .pl-modos .pl-grp{margin-left:4px;font-size:.66rem}
 
 .grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
 a.grupo{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:18px;padding:18px 20px;border-left:6px solid var(--sage);box-shadow:0 8px 24px rgba(46,43,40,.08)}
