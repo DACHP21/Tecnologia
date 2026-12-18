@@ -76,6 +76,16 @@ th{background:#e6e0d2}
 .ex{background:#eceee9;border-radius:12px;padding:12px 16px;margin:10px 0}
 .refs{font-size:.86rem;color:var(--mut)}
 .refs a{color:var(--sage-d)}
+/* Teoría en una sola pestaña: índice de temas, temas, resumen y fuentes al final. */
+.indice ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 0;padding:0}
+.indice button{font:inherit;font-size:.9rem;font-weight:600;color:var(--sage-d);background:#fbf9f4;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.indice button:hover,.indice button:focus-visible{background:#e9e3d6}
+section.tema{scroll-margin-top:12px}
+section.tema h2:focus{outline:none}
+.card.refs h2{color:var(--ink)}
+/* Ejercicios propuestos: respuestas plegadas para comprobar al final. */
+details.resp{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.resp summary{cursor:pointer;font-weight:700;color:var(--sage-d)}
 
 /* ---------- simulación ---------- */
 .sim{display:grid;grid-template-columns:1fr;gap:16px}
