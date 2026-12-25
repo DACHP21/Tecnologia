@@ -214,6 +214,20 @@ svg.plano{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 1
 
 /* ---------- pantallas pequeñas ---------- */
 @media(max-width:640px){h1{font-size:1.7rem}main{padding:8px 12px 40px}.card{padding:18px 16px}.selector label{min-width:0;flex:1 1 100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.84rem}th,td{padding:6px 7px}}
+/* Teléfono: encabezado institucional compacto (mismos datos, menos alto) y título más corto de alto. */
+@media(max-width:640px){
+ .lh-in{padding:6px 12px;gap:1px}
+ .lh-ie,.lh-doc{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+ .lh-inst{font-size:.72rem;letter-spacing:.03em}
+ .lh-place{font-size:.72rem}
+ .lh-teacher{font-size:.74rem}
+ .lh-contact{font-size:.7rem;line-height:1.35}
+ header{padding:8px 12px 2px}
+ h1{font-size:1.45rem}
+ header p{font-size:.88rem;line-height:1.4}
+ .selector{margin-top:6px;gap:8px}
+ .selector select{font-size:.92rem;padding:8px 10px;text-overflow:ellipsis}
+}
 .planoCard.pantalla .models{display:flex!important}
 /* ---------- plano polar (Física) ---------- */
 .po-polar{fill:#b45309}
